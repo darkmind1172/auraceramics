@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Ceramics | Premium Tiles</title>
+    <style>
+        body { background-color: #0b0b0b; color: #f5f5f5; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #D4AF37; letter-spacing: 2px; margin-top: 40px; }
+        .tagline { color: #a0a0a0; font-style: italic; }
+        .fleet { display: inline-block; border: 1px solid #D4AF37; color: #D4AF37; padding: 5px 10px; font-weight: bold; margin: 15px 0; font-size: 0.8rem; }
+        .container { max-width: 500px; margin: auto; text-align: left; }
+        .category { color: #D4AF37; border-left: 3px solid #D4AF37; padding-left: 10px; margin-top: 30px; text-transform: uppercase; font-size: 1.1rem; }
+        .card { background: #161616; padding: 15px; margin: 15px 0; border: 1px solid #222; border-radius: 4px; }
+        .size { background: #222; color: #D4AF37; padding: 2px 6px; font-size: 0.8rem; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+        .calc { background: #161616; padding: 20px; border: 1px solid #D4AF37; margin-top: 40px; border-radius: 4px; }
+        input { width: 40%; padding: 8px; background: #000; border: 1px solid #333; color: #fff; margin: 5px; text-align: center; }
+        button { background: #D4AF37; color: #000; padding: 10px; width: 100%; border: none; font-weight: bold; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>AURA CERAMICS</h1>
+    <p class="tagline">Elevation & Luxury</p>
+    <div class="fleet">DELIVERED BY OUR OWN FLEET</div>
+
+    <div class="container">
+        <div class="category">Flooring & Parking</div>
+        <div class="card">
+            <span class="size">Size: 3 × 3 ft</span>
+            <h3>Grand Vitrified Flooring</h3>
+            <p style="color:#a0a0a0; font-size:0.9rem;">Premium large-format tiles for high-end luxury spaces.</p>
+        </div>
+        <div class="card">
+            <span class="size">Size: 1 × 1 ft</span>
+            <h3>Classic Flooring & Heavy Parking</h3>
+            <p style="color:#a0a0a0; font-size:0.9rem;">High-durability anti-skid tiles for vehicle loads.</p>
+        </div>
+
+        <div class="category">Designer Walls</div>
+        <div class="card">
+            <span class="size">Size: 12 × 24 inch</span>
+            <h3>Premium Wall Ceramics</h3>
+            <p style="color:#a0a0a0; font-size:0.9rem;">Perfect for Front Walls, Kitchens, and Bathrooms.</p>
+        </div>
+
+        <div class="category">Art Gallery</div>
+        <div class="card">
+            <span class="size">Custom Sizes</span>
+            <h3>Tile Sceneries & Posters</h3>
+            <p style="color:#a0a0a0; font-size:0.9rem;">High-definition decorative tile panels for feature walls.</p>
+        </div>
+
+        <div class="calc">
+            <h3 style="color:#D4AF37; margin-bottom:10px;">Tile Area Calculator</h3>
+            <input type="number" id="l" placeholder="Length (ft)"> × 
+            <input type="number" id="w" placeholder="Width (ft)">
+            <button onclick="cal()">Calculate Total Need</button>
+            <p id="res" style="margin-top:15px; font-weight:bold; color:#D4AF37; text-align:center;"></p>
+        </div>
+    </div>
+
+    <script>
+        function cal() {
+            let length = document.getElementById('l').value;
+            let width = document.getElementById('w').value;
+            if(length && width) {
+                let area = length * width;
+                let total = Math.ceil(area * 1.10);
+                document.getElementById('res').innerText = "Actual Area: " + area + " sq.ft.\nOrder Size (with 10% wastage): " + total + " sq.ft.";
+            }
+        }
+    </script>
+
+</body>
+</html>
